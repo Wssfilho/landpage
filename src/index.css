@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Developer Portfolio Design System */
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    /* Tech-inspired color palette */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 217 91% 70%;
+    
+    --secondary: 240 5% 6%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 98%;
+    
+    --tech-purple: 262 83% 58%;
+    --tech-cyan: 189 94% 43%;
+    
+    /* Gradients for modern tech feel */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--tech-purple)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--tech-purple) / 0.05));
+    --gradient-card: linear-gradient(145deg, hsl(var(--secondary) / 0.5), hsl(var(--background) / 0.3));
+    
+    /* Shadows with tech glow */
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
+    --shadow-card: 0 8px 32px hsl(var(--primary) / 0.1);
+    --shadow-tech: 0 0 20px hsl(var(--accent) / 0.4);
+    
+    /* Smooth animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --card: 240 5% 6%;
+    --card-foreground: 0 0% 98%;
+    
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+    
+    --muted: 240 5% 6%;
+    --muted-foreground: 240 5% 65%;
+  }
+}
+
+@layer components {
+  .tech-card {
+    @apply bg-gradient-to-br from-secondary/50 to-background/30 backdrop-blur-sm;
+    @apply border border-border/50 rounded-lg p-6;
+    @apply shadow-[0_8px_32px] shadow-primary/10;
+    @apply transition-all duration-300 hover:shadow-primary/20 hover:border-primary/30;
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter',sans-serif] selection:bg-primary/20;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
